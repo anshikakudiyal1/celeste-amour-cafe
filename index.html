@@ -1,0 +1,3316 @@
+website part 1
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Céleste Amour Café</title>
+
+  <style>
+
+/* =================================
+   TESTIMONIALS — SPEECH BUBBLES
+================================= */
+
+#testimonials {
+  background: var(--ivory);
+  padding: 120px 25px;
+}
+
+.testimonials-container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+#testimonials .section-title {
+  max-width: 700px;
+  margin: 0 auto 70px;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.testimonial-bubble {
+  position: relative;
+  background: var(--white);
+  padding: 38px 32px 32px;
+  border: 1px solid #e7ded2;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(36, 27, 23, 0.06);
+  transition: 0.3s ease;
+}
+
+.testimonial-bubble:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 42px rgba(36, 27, 23, 0.1);
+}
+
+/* speech bubble tail */
+.testimonial-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -16px;
+  left: 42px;
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 16px solid var(--white);
+  filter: drop-shadow(0 6px 4px rgba(36, 27, 23, 0.03));
+}
+
+.testimonial-quote-icon {
+  font-family: Georgia, serif;
+  font-size: 46px;
+  color: var(--champagne-light);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.testimonial-text {
+  color: var(--espresso-light);
+  font-size: 14.5px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(36, 27, 23, 0.08);
+}
+
+.testimonial-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1px solid var(--champagne-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  color: var(--espresso);
+}
+
+.testimonial-name {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  color: var(--espresso);
+}
+
+.testimonial-role {
+  font-size: 11px;
+  color: var(--taupe);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.testimonial-stars {
+  color: var(--champagne);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+@media (max-width: 850px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  #testimonials {
+    padding: 85px 20px;
+  }
+
+  .testimonial-bubble {
+    padding: 30px 24px 26px;
+  }
+}
+
+
+    /* =================================
+       ROOT & BASIC STYLES
+    ================================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --ivory: #f8f5ef;
+      --cream: #eee7db;
+      --espresso: #241b17;
+      --espresso-light: #57463d;
+      --taupe: #88776c;
+      --champagne: #b89563;
+      --champagne-light: #d6bd91;
+      --white: #ffffff;
+      --dark: #17110e;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--ivory);
+      color: var(--espresso);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* =================================
+       MUSIC GATE OVERLAY
+    ================================= */
+
+    #musicGate {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: var(--espresso);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    #musicGate h2 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    #musicGate p {
+      color: #cfc4ba;
+      margin-bottom: 30px;
+      max-width: 400px;
+    }
+
+    .gate-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .gate-btn {
+      padding: 14px 30px;
+      border-radius: 2px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid white;
+      transition: 0.3s;
+    }
+
+    .gate-btn.yes {
+      background: var(--champagne);
+      border-color: var(--champagne);
+      color: white;
+    }
+
+    .gate-btn.no {
+      background: transparent;
+      color: white;
+    }
+
+    .gate-btn:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+    }
+
+    body.gate-active {
+      overflow: hidden;
+    }
+
+    #siteContent {
+      display: none;
+    }
+
+    /* =================================
+       CHERRY BLOSSOM EFFECT
+    ================================= */
+
+    .cherry-blossom {
+      position: fixed;
+      top: -50px;
+      z-index: 9999;
+      pointer-events: none;
+      user-select: none;
+      font-size: 18px;
+      animation: blossomFall linear forwards;
+    }
+
+    @keyframes blossomFall {
+      0% {
+        transform: translateY(-50px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: translateY(50vh) translateX(60px) rotate(180deg);
+      }
+
+      100% {
+        transform: translateY(110vh) translateX(-80px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* =================================
+       NAVIGATION
+    ================================= */
+
+    header {
+      background: rgba(248, 245, 239, 0.96);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(36, 27, 23, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar {
+      max-width: 1250px;
+      margin: auto;
+      padding: 22px 35px;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      letter-spacing: 1px;
+      font-weight: normal;
+    }
+
+    .logo span {
+      color: var(--champagne);
+      font-style: italic;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--espresso-light);
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--champagne);
+    }
+
+    .order-button {
+      background: var(--espresso);
+      color: white !important;
+      padding: 11px 20px;
+      border-radius: 2px;
+    }
+
+    .order-button:hover {
+      background: var(--champagne);
+    }
+
+    /* =================================
+       BUTTONS
+    ================================= */
+
+    .btn {
+      display: inline-block;
+      background: var(--espresso);
+      color: white;
+      padding: 14px 27px;
+      border: 1px solid var(--espresso);
+      border-radius: 2px;
+
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--champagne);
+      border-color: var(--champagne);
+      transform: translateY(-2px);
+    }
+
+    .btn-light {
+      background: transparent;
+      border-color: rgba(255,255,255,0.7);
+    }
+
+    .btn-light:hover {
+      background: white;
+      color: var(--espresso);
+    }
+
+    /* =================================
+       HERO
+    ================================= */
+
+    #home {
+      min-height: 760px;
+
+      display: flex;
+      align-items: center;
+
+      padding: 100px 9%;
+
+      color: white;
+
+      background:
+        linear-gradient(
+          90deg,
+          rgba(27, 19, 15, 0.97),
+          rgba(27, 19, 15, 0.82),
+          rgba(27, 19, 15, 0.35)
+        ),
+        url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85")
+        center / cover;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      color: var(--champagne-light);
+      letter-spacing: 4px;
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero-content h1 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: clamp(52px, 7vw, 88px);
+      line-height: 1;
+      margin-bottom: 28px;
+    }
+
+    .hero-content h1 span {
+      display: block;
+      color: var(--champagne-light);
+      font-style: italic;
+    }
+
+    .hero-text {
+      font-size: 17px;
+      max-width: 570px;
+      color: #e8dfd5;
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 55px;
+      margin-top: 60px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .hero-stats strong {
+      display: block;
+      color: var(--champagne-light);
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: normal;
+    }
+
+    .hero-stats small {
+      color: #cfc4ba;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    /* =================================
+       CAMPAIGN
+    ================================= */
+
+    .campaign {
+      max-width: 1080px;
+      margin: 80px auto;
+      padding: 50px;
+
+      background: var(--espresso);
+      color: white;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+
+      box-shadow: 0 25px 50px rgba(36,27,23,0.12);
+    }
+
+    .campaign h2 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: 40px;
+      line-height: 1.2;
+    }
+
+    .campaign p {
+      color: #cfc4ba;
+      margin-top: 12px;
+    }
+
+    .campaign strong {
+      color: var(--champagne-light);
+    }
+
+    /* =================================
+       GENERAL SECTIONS
+    ================================= */
+
+    .section {
+      max-width: 1120px;
+      margin: 120px auto;
+      padding: 0 25px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-title h2 {
+      font-family: Georgia, serif;
+      font-size: 45px;
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--taupe);
+    }
+
+    /* =================================
+       FEATURES
+    ================================= */
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      padding: 45px 32px;
+      text-align: center;
+
+      border: 1px solid #e7ded2;
+
+      transition: 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px rgba(36,27,23,0.08);
+    }
+
+    .feature-icon {
+      font-size: 30px;
+      margin-bottom: 22px;
+      filter: grayscale(20%);
+    }
+
+    .feature-card h3 {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      color: var(--taupe);
+      font-size: 14px;
+    }
+
+    /* =================================
+       CÉLESTE AMOUR — MENU
+    ================================= */
+
+    #menu {
+      background: #eee7db;
+      padding: 120px 25px;
+    }
+
+    .menu-container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    #menu .section-title {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 80px;
+    }
+
+    #menu .section-title h2 {
+      font-family: Georgia, serif;
+      font-size: 52px;
+      font-weight: normal;
+      color: #241b17;
+      margin-bottom: 15px;
+    }
+
+    #menu .section-title p:last-child {
+      color: #88776c;
+      font-size: 15px;
+    }
+
+    .menu-category {
+      margin-bottom: 85px;
+    }
+
+    .menu-category h3 {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+
+      font-family: Georgia, serif;
+      font-size: 30px;
+      font-weight: normal;
+
+      color: #241b17;
+
+      margin-bottom: 35px;
+    }
+
+    .menu-category h3::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: #b89563;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 55px;
+    }
+
+    .menu-item {
+      position: relative;
+      background: transparent;
+      padding: 25px 0;
+      display: flex;
+      gap: 18px;
+      border-bottom: 1px solid rgba(36, 27, 23, 0.16);
+      transition: 0.3s ease;
+    }
+
+    .menu-icon {
+      width: 48px;
+      min-width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8f5ef;
+      border: 1px solid #d6bd91;
+      border-radius: 50%;
+      font-size: 22px;
+      transition: 0.3s ease;
+    }
+
+    .menu-item > div:last-child {
+      width: 100%;
+    }
+
+    .menu-item h4 {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      font-weight: normal;
+      color: #241b17;
+      line-height: 1.4;
+      padding-right: 70px;
+    }
+
+    .price {
+      float: right;
+      color: #b89563;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .menu-item p {
+      color: #88776c;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 7px;
+      max-width: 430px;
+    }
+
+    .menu-item:hover {
+      transform: translateX(5px);
+    }
+
+    .menu-item:hover .menu-icon {
+      background: #241b17;
+      border-color: #241b17;
+      transform: rotate(-5deg);
+    }
+
+    .menu-specials {
+      background: #241b17;
+      padding: 55px;
+      margin-top: 20px;
+      border-radius: 3px;
+      box-shadow: 0 20px 45px rgba(36, 27, 23, 0.15);
+    }
+
+    .menu-specials h3 {
+      color: white;
+      margin-bottom: 30px;
+    }
+
+    .menu-specials h3::after {
+      background: #b89563;
+    }
+
+    .menu-specials .menu-item {
+      border-bottom-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .menu-specials .menu-item h4 {
+      color: white;
+    }
+
+    .menu-specials .menu-item p {
+      color: #c8bdb5;
+    }
+
+    .menu-specials .menu-icon {
+      background: transparent;
+      border-color: #b89563;
+    }
+
+    .menu-specials .price {
+      color: #d6bd91;
+    }
+
+    @media (max-width: 750px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #menu .section-title h2 {
+        font-size: 42px;
+      }
+
+      .menu-category h3 {
+        font-size: 26px;
+      }
+
+      .menu-specials {
+        padding: 35px 25px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      #menu {
+        padding: 85px 20px;
+      }
+
+      #menu .section-title h2 {
+        font-size: 36px;
+      }
+
+      .menu-category h3 {
+        font-size: 23px;
+        gap: 12px;
+      }
+
+      .menu-item {
+        padding: 22px 0;
+      }
+
+      .menu-icon {
+        width: 42px;
+        min-width: 42px;
+        height: 42px;
+        font-size: 18px;
+      }
+
+      .menu-item h4 {
+        font-size: 17px;
+      }
+
+      .menu-item p {
+        font-size: 12px;
+      }
+    }
+
+
+    /* =================================
+       FOOD GALLERY
+    ================================= */
+
+    #gallery {
+      background: var(--ivory);
+      padding: 120px 25px;
+    }
+
+    .gallery-container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .gallery-intro {
+      max-width: 720px;
+      margin: 0 auto 45px;
+      text-align: center;
+    }
+
+    .gallery-intro h2 {
+      font-family: Georgia, serif;
+      font-size: 52px;
+      font-weight: normal;
+      color: var(--espresso);
+      margin-bottom: 14px;
+    }
+
+    .gallery-intro p {
+      color: var(--taupe);
+      font-size: 15px;
+    }
+
+    .gallery-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 45px;
+    }
+
+    .gallery-filter {
+      border: 1px solid var(--champagne-light);
+      background: transparent;
+      color: var(--espresso);
+      padding: 10px 17px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .gallery-filter:hover,
+    .gallery-filter.active {
+      background: var(--espresso);
+      color: white;
+      border-color: var(--espresso);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .gallery-card {
+      position: relative;
+      overflow: hidden;
+      background: white;
+      border: 1px solid #e7ded2;
+      box-shadow: 0 12px 30px rgba(36, 27, 23, 0.06);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 22px 42px rgba(36, 27, 23, 0.13);
+    }
+
+    .gallery-image {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #e9e0d4;
+    }
+
+    .gallery-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .gallery-card:hover .gallery-image img {
+      transform: scale(1.08);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 35px 18px 16px;
+      background: linear-gradient(transparent, rgba(36, 27, 23, 0.88));
+      color: white;
+    }
+
+    .gallery-overlay span {
+      display: block;
+      color: var(--champagne-light);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .gallery-overlay h3 {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      font-weight: normal;
+      line-height: 1.25;
+    }
+
+    .gallery-card.hidden {
+      display: none;
+    }
+
+    .gallery-note {
+      text-align: center;
+      color: var(--taupe);
+      font-size: 11px;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 950px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      #gallery {
+        padding: 85px 20px;
+      }
+
+      .gallery-intro h2 {
+        font-size: 42px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-intro h2 {
+        font-size: 36px;
+      }
+
+      .gallery-filter {
+        padding: 9px 12px;
+        font-size: 10px;
+      }
+    }
+
+    /* =================================
+       ABOUT
+    ================================= */
+
+    #about {
+      padding: 120px 25px;
+    }
+
+    .about-box {
+      max-width: 900px;
+      margin: auto;
+
+      background: white;
+      padding: 70px;
+
+      border: 1px solid #e7ded2;
+      box-shadow: 0 20px 40px rgba(36,27,23,0.06);
+    }
+
+    .about-box h2 {
+      font-family: Georgia, serif;
+      font-size: 48px;
+      font-weight: normal;
+      margin-bottom: 28px;
+    }
+
+    .about-box p {
+      color: var(--taupe);
+      margin-bottom: 20px;
+    }
+
+    .values {
+      max-width: 1050px;
+      margin: 80px auto 0;
+
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 45px;
+    }
+
+    .value {
+      border-top: 1px solid var(--champagne);
+      padding-top: 22px;
+    }
+
+    .value span {
+      color: var(--champagne);
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .value h3 {
+      font-family: Georgia, serif;
+      font-size: 26px;
+      font-weight: normal;
+      margin: 10px 0;
+    }
+
+    .value p {
+      color: var(--taupe);
+      font-size: 14px;
+    }
+
+    /* =================================
+       CONTACT
+    ================================= */
+
+    #contact {
+      background: var(--cream);
+      padding: 120px 25px;
+    }
+
+    .contact-container {
+      max-width: 1080px;
+      margin: auto;
+
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .contact-info h2 {
+      font-family: Georgia, serif;
+      font-size: 45px;
+      font-weight: normal;
+      margin-bottom: 35px;
+    }
+
+    .contact-detail {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .contact-detail span {
+      font-size: 21px;
+    }
+
+    .contact-detail p {
+      color: var(--taupe);
+      margin-top: 4px;
+    }
+
+    .hours {
+      border-top: 1px solid #d1c4b5;
+      padding-top: 28px;
+      margin-top: 35px;
+    }
+
+    .hours h3 {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: normal;
+      margin-bottom: 16px;
+    }
+
+    .hours p {
+      display: flex;
+      justify-content: space-between;
+      max-width: 420px;
+      color: var(--taupe);
+    }
+
+    /* =================================
+       FORMS
+    ================================= */
+
+    .form-box {
+      background: white;
+      padding: 45px;
+
+      border: 1px solid #e5dbce;
+      box-shadow: 0 20px 40px rgba(36,27,23,0.06);
+    }
+
+    .form-box h2 {
+      font-family: Georgia, serif;
+      font-size: 36px;
+      font-weight: normal;
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      margin-top: 18px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px;
+
+      margin-top: 8px;
+
+      border: 1px solid #d7cabc;
+      border-radius: 0;
+
+      background: #fffdf9;
+
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--champagne);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    /* =================================
+       ORDER
+    ================================= */
+
+    #order {
+      padding: 120px 25px;
+    }
+
+    .order-container {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .order-intro {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .order-intro h2 {
+      font-family: Georgia, serif;
+      font-size: 45px;
+      font-weight: normal;
+    }
+
+    .order-intro p {
+      color: var(--taupe);
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 30px;
+      margin-top: 10px;
+    }
+
+    .radio-group label {
+      font-weight: normal;
+    }
+
+    .radio-group input {
+      width: auto;
+      margin-right: 5px;
+    }
+
+    .full-button {
+      width: 100%;
+      margin-top: 28px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .form-note {
+      text-align: center;
+      color: var(--taupe);
+      font-size: 12px;
+      margin-top: 16px;
+    }
+
+    /* =================================
+       FINAL CTA
+    ================================= */
+
+    .final-cta {
+      text-align: center;
+      padding: 120px 25px;
+      background: var(--espresso);
+      color: white;
+    }
+
+    .final-cta h2 {
+      font-family: Georgia, serif;
+      font-size: 52px;
+      font-weight: normal;
+      line-height: 1.15;
+      margin-bottom: 30px;
+    }
+
+    /* =================================
+       FOOTER
+    ================================= */
+
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 50px 30px 25px;
+    }
+
+    .footer-content {
+      max-width: 1120px;
+      margin: auto;
+
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .footer-logo {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    .footer-content p {
+      color: #9d9189;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: #c8bdb5;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-links a:hover {
+      color: var(--champagne-light);
+    }
+
+    .copyright {
+      max-width: 1120px;
+      margin: 40px auto 0;
+      padding-top: 20px;
+
+      border-top: 1px solid rgba(255,255,255,0.12);
+
+      color: #756a63;
+      font-size: 11px;
+    }
+
+    /* =================================
+       RESPONSIVE DESIGN
+    ================================= */
+
+    @media (max-width: 850px) {
+      .navbar {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      #home {
+        min-height: 680px;
+        padding: 70px 25px;
+      }
+
+      .campaign {
+        margin: 60px 20px;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .feature-grid,
+      .values {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .navbar {
+        padding: 18px 20px;
+      }
+
+      .logo {
+        font-size: 22px;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+
+      .nav-links a {
+        font-size: 10px;
+      }
+
+      .hero-content h1 {
+        font-size: 49px;
+      }
+
+      .hero-stats {
+        gap: 20px;
+      }
+
+      .hero-stats strong {
+        font-size: 20px;
+      }
+
+      .campaign {
+        padding: 38px 25px;
+      }
+
+      .campaign h2 {
+        font-size: 32px;
+      }
+
+      .about-box,
+      .form-box {
+        padding: 32px 23px;
+      }
+
+      .about-box h2,
+      .contact-info h2,
+      .final-cta h2 {
+        font-size: 36px;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =================================
+       MUSIC GATE
+  ================================= -->
+
+  <div id="musicGate">
+    <h2>Céleste Amour Café</h2>
+    <p>Would you like to enjoy this experience with background music?</p>
+    <div class="gate-buttons">
+      <button class="gate-btn yes" onclick="enterSite(true)">Yes, Play Music</button>
+      <button class="gate-btn no" onclick="enterSite(false)">No Thanks</button>
+    </div>
+  </div>
+
+  <!-- =================================
+       SITE CONTENT (hidden until gate is dismissed)
+  ================================= -->
+
+  <div id="siteContent">
+
+    <!-- =================================
+         NAVIGATION
+    ================================= -->
+
+    <header>
+
+      <nav class="navbar">
+
+        <a href="#home" class="logo">
+          Céleste <span>Amour</span> Café
+        </a>
+
+        <ul class="nav-links">
+
+          <li>
+            <a href="#home">Home</a>
+          </li>
+
+          <li>
+            <a href="#menu">Menu</a>
+          </li>
+
+          <li>
+            <a href="#gallery">Gallery</a>
+          </li>
+
+          <li>
+            <a href="#about">About</a>
+          </li>
+
+          <li>
+            <a href="#contact">Contact</a>
+          </li>
+
+          <li>
+            <a href="#order" class="order-button">
+              Order Now
+            </a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+    </header>
+
+
+    <!-- =================================
+         HERO
+    ================================= -->
+
+    <section id="home">
+
+      <div class="hero-content">
+
+        <p class="eyebrow">
+          A QUIET MOMENT, BEAUTIFULLY BREWED
+        </p>
+
+        <h1>
+          Welcome to
+          <span>Céleste Amour.</span>
+        </h1>
+
+        <p class="hero-text">
+          Thoughtfully crafted coffee, delicate pastries and
+          an atmosphere designed for slowing down. Discover
+          a café where every visit becomes a small ritual.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#menu" class="btn">
+            Explore the Menu
+          </a>
+
+          <a href="#order" class="btn btn-light">
+            Order Online
+          </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+          <div>
+            <strong>100%</strong>
+            <small>Freshly Crafted</small>
+          </div>
+
+          <div>
+            <strong>20%</strong>
+            <small>Opening Offer</small>
+          </div>
+
+          <div>
+            <strong>7 Days</strong>
+            <small>Open Weekly</small>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         CAMPAIGN
+    ================================= -->
+
+    <section class="campaign">
+
+      <div>
+
+        <p class="eyebrow">
+          AN INVITATION TO INDULGE
+        </p>
+
+        <h2>
+          Come for the coffee.<br>
+          Stay for the atmosphere.
+        </h2>
+
+        <p>
+          Celebrate our opening with
+          <strong>20% off your first order.</strong>
+        </p>
+
+      </div>
+
+      <a href="#order" class="btn">
+        Discover the Offer
+      </a>
+
+    </section>
+
+
+    <!-- =================================
+         FEATURES
+    ================================= -->
+
+    <section class="section">
+
+      <div class="section-title">
+
+        <p class="eyebrow">
+          THE CÉLESTE AMOUR EXPERIENCE
+        </p>
+
+        <h2>
+          Designed for life's quieter moments.
+        </h2>
+
+        <p>
+          Thoughtful details, exceptional ingredients
+          and a space that invites you to stay awhile.
+        </p>
+
+      </div>
+
+
+      <div class="feature-grid">
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            ☕
+          </div>
+
+          <h3>
+            Artisanal Coffee
+          </h3>
+
+          <p>
+            Carefully sourced beans, freshly ground and
+            expertly prepared to bring out their character.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            🥐
+          </div>
+
+          <h3>
+            Freshly Baked
+          </h3>
+
+          <p>
+            Delicate pastries and comforting dishes prepared
+            fresh each morning with carefully chosen ingredients.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            🌿
+          </div>
+
+          <h3>
+            Considered Space
+          </h3>
+
+          <p>
+            A calm and elegant setting created for conversation,
+            creativity, reading and unhurried afternoons.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         MENU
+    ================================= -->
+
+    <section id="menu">
+
+      <div class="menu-container">
+
+        <div class="section-title">
+
+          <p class="eyebrow">
+            THE MENU
+          </p>
+
+          <h2>
+            A Taste of Céleste Amour.
+          </h2>
+
+          <p>
+            Refined favourites, prepared with intention.
+          </p>
+
+        </div>
+
+
+        <!-- COFFEE -->
+
+        <div class="menu-category">
+          <h3>☕ Signature Coffee</h3>
+          <div class="menu-grid">
+
+            <div class="menu-item">
+              <div class="menu-icon">①</div>
+              <div>
+                <h4>Iced Coffee Classic <span class="price">₹180</span></h4>
+                <p>Coffee, milk, sugar and ice — stirred simple and refreshing.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">②</div>
+              <div>
+                <h4>Dalgona Coffee <span class="price">₹210</span></h4>
+                <p>Instant coffee, sugar, hot water and milk, whipped fluffy and creamy.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">③</div>
+              <div>
+                <h4>Caramel Iced Latte <span class="price">₹220</span></h4>
+                <p>Espresso, milk, caramel and ice, stirred sweet and smooth.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">④</div>
+              <div>
+                <h4>Iced Mocha <span class="price">₹220</span></h4>
+                <p>Coffee, cocoa, milk, sugar and ice, mixed rich and chocolatey.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">⑤</div>
+              <div>
+                <h4>Affogato <span class="price">₹240</span></h4>
+                <p>Espresso poured over vanilla ice cream — dessert in a glass.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">⑥</div>
+              <div>
+                <h4>Coconut Iced Coffee <span class="price">₹210</span></h4>
+                <p>Coffee, coconut milk, sugar and ice, stirred for a tropical twist.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">⑦</div>
+              <div>
+                <h4>Honey Latte <span class="price">₹210</span></h4>
+                <p>Coffee, milk and honey, mixed smooth and light.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">⑧</div>
+              <div>
+                <h4>Brown Sugar Coffee <span class="price">₹220</span></h4>
+                <p>Coffee, brown sugar, milk and ice, stirred rich and flavorful.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">⑨</div>
+              <div>
+                <h4>Chocolate Cold Brew <span class="price">₹230</span></h4>
+                <p>Cold brew, chocolate syrup, milk and ice, mixed bold and indulgent.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">⑩</div>
+              <div>
+                <h4>Vanilla Iced Latte <span class="price">₹220</span></h4>
+                <p>Coffee, milk and vanilla, stirred as a classic favorite.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- CROISSANTS -->
+
+        <div class="menu-category">
+          <h3>🥐 Croissants</h3>
+          <div class="menu-grid">
+
+            <div class="menu-item">
+              <div class="menu-icon">①</div>
+              <div>
+                <h4>Butter Croissant <span class="price">₹140</span></h4>
+                <p>Flour, sugar, salt, yeast, milk, butter, water and egg wash, baked golden at 190°C.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">②</div>
+              <div>
+                <h4>Chocolate Croissant <span class="price">₹160</span></h4>
+                <p>Classic dough with dark chocolate folded in, egg-washed and baked to a flaky finish.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">③</div>
+              <div>
+                <h4>Almond Croissant <span class="price">₹170</span></h4>
+                <p>Buttery dough with almond cream and sliced almonds, baked golden.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">④</div>
+              <div>
+                <h4>Cheese Croissant <span class="price">₹160</span></h4>
+                <p>Buttery layers filled with cheddar cheese, egg-washed and baked warm.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">⑤</div>
+              <div>
+                <h4>Pistachio Croissant <span class="price">₹180</span></h4>
+                <p>Flaky dough with pistachio cream, topped with chopped pistachio.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">⑥</div>
+              <div>
+                <h4>Strawberry Croissant <span class="price">₹170</span></h4>
+                <p>Buttery croissant with fresh strawberry filling, dusted with powdered sugar.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- SANDWICHES -->
+
+        <div class="menu-category">
+          <h3>🥪 Sizzling Sandwiches</h3>
+          <div class="menu-grid">
+
+            <div class="menu-item">
+              <div class="menu-icon">🍞</div>
+              <div>
+                <h4>Vegetable Cheese Sandwich <span class="price">₹220</span></h4>
+                <p>Bread, butter, cheese, chopped coriander, salt, pepper and mixed herbs, grilled with cheese.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">🧀</div>
+              <div>
+                <h4>Paneer Tikka Sandwich <span class="price">₹240</span></h4>
+                <p>Marinated paneer with yogurt, ginger-garlic, lemon juice, chilli powder and garam masala, grilled golden.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">🥔</div>
+              <div>
+                <h4>Mumbai Masala Sandwich <span class="price">₹230</span></h4>
+                <p>Boiled potato, green chutney, onion, tomato, sandwich and chaat masala, layered and grilled.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">🌽</div>
+              <div>
+                <h4>Corn & Spinach Sandwich <span class="price">₹230</span></h4>
+                <p>Sautéed corn and spinach with garlic, butter, cheese and chilli flakes, grilled golden.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">🥑</div>
+              <div>
+                <h4>Aloo Masala Sandwich <span class="price">₹220</span></h4>
+                <p>Spiced boiled potato with mayonnaise, onion, butter, salt and pepper, grilled until golden.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">🍅</div>
+              <div>
+                <h4>Grilled Vegetable Sandwich <span class="price">₹220</span></h4>
+                <p>Seasonal vegetables, melted cheese and house sauce, grilled to order.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- CAKES -->
+
+        <div class="menu-category">
+          <h3>🍰 Cake & Filling Pairings</h3>
+          <div class="menu-grid">
+
+            <div class="menu-item">
+              <div class="menu-icon">🍫</div>
+              <div>
+                <h4>Chocolate Cake — Ganache <span class="price">₹190</span></h4>
+                <p>Rich chocolate sponge layered with silky chocolate ganache.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">🍓</div>
+              <div>
+                <h4>Red Velvet — Cream Cheese <span class="price">₹210</span></h4>
+                <p>Classic red velvet sponge with strawberry filling and cream cheese frosting.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">☕</div>
+              <div>
+                <h4>Coffee Cake — Mocha Cream <span class="price">₹200</span></h4>
+                <p>Coffee-infused sponge layered with smooth mocha cream.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">🍋</div>
+              <div>
+                <h4>Lemon Cake — Lemon Curd <span class="price">₹200</span></h4>
+                <p>Light lemon sponge filled with bright, tangy lemon curd.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">🌿</div>
+              <div>
+                <h4>Paan Cake — Paan Mawa <span class="price">₹220</span></h4>
+                <p>Fragrant paan-flavored sponge paired with a sweet paan mawa filling.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">🥥</div>
+              <div>
+                <h4>Lemon Cake — Malai Filling <span class="price">₹210</span></h4>
+                <p>Soft lemon sponge layered with a creamy malai filling.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- DONUT SPECIALS -->
+
+        <div class="menu-specials">
+          <h3>🍩 Donut Specials</h3>
+          <div class="menu-grid">
+
+            <div class="menu-item">
+              <div class="menu-icon">1</div>
+              <div>
+                <h4>Classic Glazed <span class="price">₹110</span></h4>
+                <p>Powdered sugar, milk and vanilla extract glaze, dipped and set.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">2</div>
+              <div>
+                <h4>Chocolate Ganache <span class="price">₹130</span></h4>
+                <p>Dark chocolate and heavy cream ganache with a touch of butter, dipped generously.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">3</div>
+              <div>
+                <h4>Strawberry Sprinkle <span class="price">₹130</span></h4>
+                <p>Powdered sugar and strawberry puree glaze, topped with colorful sprinkles.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">4</div>
+              <div>
+                <h4>Cookies & Cream <span class="price">₹140</span></h4>
+                <p>White chocolate and heavy cream glaze, topped with crushed chocolate cookies.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">5</div>
+              <div>
+                <h4>Caramel Biscoff <span class="price">₹140</span></h4>
+                <p>Warm Biscoff spread with milk, drizzled and topped with biscuit crumbs.</p>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-icon">6</div>
+              <div>
+                <h4>Chocolate Nut <span class="price">₹140</span></h4>
+                <p>Milk chocolate glaze topped with chopped nuts before setting.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         FOOD GALLERY
+    ================================= -->
+
+    <section id="gallery">
+
+      <div class="gallery-container">
+
+        <div class="gallery-intro">
+          <p class="eyebrow">
+            A FEAST FOR THE EYES
+          </p>
+
+          <h2>
+            A Taste in Pictures.
+          </h2>
+
+          <p>
+            Explore every coffee, croissant, sandwich, cake and donut
+            from the Céleste Amour menu.
+          </p>
+        </div>part 2
+
+
+<div class="gallery-filters" aria-label="Gallery filters">
+          <button class="gallery-filter active" data-filter="all">All</button>
+          <button class="gallery-filter" data-filter="coffee">Coffee</button>
+          <button class="gallery-filter" data-filter="croissants">Croissants</button>
+          <button class="gallery-filter" data-filter="sandwiches">Sandwiches</button>
+          <button class="gallery-filter" data-filter="cakes">Cakes</button>
+          <button class="gallery-filter" data-filter="donuts">Donuts</button>
+        </div>
+
+        <div class="gallery-grid">
+
+          <article class="gallery-card" data-category="coffee">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJXCBlhp9JCyh5l--UsBUSOGz-0AjOU6CO37ZTPjtsSvv6I_tZ-kQ9kIgo&s=10"
+                alt="Iced Coffee Classic"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Signature Coffee</span>
+                <h3>Iced Coffee Classic</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="coffee">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxyx6FzLZ4wQ2hF_sKqSJrV-aEB3t0K2Q_5mN3bly6ww&s=10"
+                alt="Dalgona Coffee"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Signature Coffee</span>
+                <h3>Dalgona Coffee</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="coffee">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHlzm_Q_0pl4kfA68-lSbNJzbdjsokWITz-eSmdxIuow&s=10"
+                alt="Caramel Iced Latte"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Signature Coffee</span>
+                <h3>Caramel Iced Latte</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="coffee">
+            <div class="gallery-image">
+              <img
+                src="data:image/jpeg;base64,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"
+                alt="Iced Mocha"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Signature Coffee</span>
+                <h3>Iced Mocha</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="coffee">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRts3sITT5Cvg95wvPD2Nczq1YgqoZbm5GONOBWL2Y4dQ&s=10"
+                alt="Affogato"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Signature Coffee</span>
+                <h3>Affogato</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="coffee">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdtfpTJdm4MlGn_AAd3DheVB9x16neLpsMUhAbGZn8sg&s=10"
+                alt="Coconut Iced Coffee"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Signature Coffee</span>
+                <h3>Coconut Iced Coffee</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="coffee">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDcLsUL6D0Sx113AecnxSC06FsWUJ5tpukPa85CR6xWQ&s=10"
+                alt="Honey Latte"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Signature Coffee</span>
+                <h3>Honey Latte</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="coffee">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhnW3iGZHmcsxdEpezyVS41Gep5XMy40q-1s2k-WNLQQ&s=10"
+                alt="Brown Sugar Coffee"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Signature Coffee</span>
+                <h3>Brown Sugar Coffee</h3>
+              </div>
+            </div>
+          </article>part 3
+
+
+ <article class="gallery-card" data-category="coffee">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6X1Yfi6-2sHakkG7ZrbJ8-7s3JM097dAmp8E29wtysA&s=10"
+                alt="Chocolate Cold Brew"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Signature Coffee</span>
+                <h3>Chocolate Cold Brew</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="coffee">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGe0Hm8OSWZ8eoqY7Cn0kmhzztkn0XGkRnDsA0CJ865A&s=10"
+                alt="Vanilla Iced Latte"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Signature Coffee</span>
+                <h3>Vanilla Iced Latte</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="croissants">
+            <div class="gallery-image">
+              <img
+                src="https://images.ricardocuisine.com/services/recipes/croissant1.jpg"
+                alt="Butter Croissant"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Croissants</span>
+                <h3>Butter Croissant</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="croissants">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRw69_TcZ3qU1amWl12mnmOMqECXRjF8P2G5viYNaCWuQ&s=10"
+                alt="Chocolate Croissant"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Croissants</span>
+                <h3>Chocolate Croissant</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="croissants">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlKiZvB28jgmrZ3zSM4iv3rdtsBPfREJcRBDAlYWh3ww&s=10"
+                alt="Almond Croissant"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Croissants</span>
+                <h3>Almond Croissant</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="croissants">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4Uv7k7Tq82DuEXqam4NFkI_z2hi-hUxY2ECenLVfkhg&s=10"
+                alt="Cheese Croissant"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Croissants</span>
+                <h3>Cheese Croissant</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="croissants">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhzWA53vpuShC0W3ji5evQV_Y24TxhhivX9no6ABNIXg&s=10"
+                alt="Pistachio Croissant"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Croissants</span>
+                <h3>Pistachio Croissant</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="croissants">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJVeVebpEz9l2JM4TkgGBHP0oilenj1o-Vi3pmKG1rKw&s=10"
+                alt="Strawberry Croissant"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Croissants</span>
+                <h3>Strawberry Croissant</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="sandwiches">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0iEemlo7eSDm0jokcb-FAPIvpkCPH5ZqRgzYW_Ln-iA&s=10"
+                alt="Vegetable Cheese Sandwich"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Sizzling Sandwiches</span>
+                <h3>Vegetable Cheese Sandwich</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="sandwiches">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5q4ax5gTkk4zI7I-skGKdrF4a8oYfBb_dVNaOPFlxoA&s=10"
+                alt="Paneer Tikka Sandwich"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Sizzling Sandwiches</span>
+                <h3>Paneer Tikka Sandwich</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="sandwiches">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0BYqQF1LrVlyQvEc3l4wmk3LD07mny4dVDSzxh24VxA&s=10"
+                alt="Mumbai Masala Sandwich"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Sizzling Sandwiches</span>
+                <h3>Mumbai Masala Sandwich</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="sandwiches">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdqyQrtlUsFWp-qgFw1s8fO-5onxwYfHxHW3JAZd1BqQ&s=10"
+                alt="Corn & Spinach Sandwich"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Sizzling Sandwiches</span>
+                <h3>Corn & Spinach Sandwich</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="sandwiches">
+            <div class="gallery-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjhqKLukHHfSlFTgNexE_-PDUuROd7FMJyXXQvApD_jw&s=10"
+                alt="Aloo Masala Sandwich"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Sizzling Sandwiches</span>
+                <h3>Aloo Masala Sandwich</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="sandwiches">
+            <div class="gallery-image">
+              <img
+                src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMTEhUTExMWFRUXFh0WFxYXFxoZGBgXFxgXFxcZFxgaHSggGB0lHRcVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGxAQGy0mHiUvLS8tLSsrMCstLS0tLS0tLS0tLS0tLS0rLS0tLS0tLS0vLTUtLS0tLS0tLS0tLy0tLf/AABEIAOIA3wMBIgACEQEDEQH/xAAcAAACAwEBAQEAAAAAAAAAAAADBAIFBgABBwj/xAA9EAACAQMDAgUCAwcDAwMFAAABAhEAAyEEEjEFQQYTIlFhcYEykaEHFCNCscHwUtHhYnLxFRaCM5KTosL/xAAaAQACAwEBAAAAAAAAAAAAAAABAgADBAUG/8QAMREAAgEDAwEFBwQDAQAAAAAAAAECAxEhBBIxQRNRYXHwFCIygZGhwQXR4fEzQrEj/9oADAMBAAIRAxEAPwD5eKmKhNSFIOTFTFQFTFQhIVIV4K9FQB7XoryvRUISWiCoCiCiQkKmKgKmKIpKK9trXCiKKYARaYtigqKYt0RWHtim7VLWxTdumRVJjNsUwgoNqmEolYdBTCCgWxR0oiXDIKMtCt0ZRUAEWpiorUxRCSAqYqIqQqAPgAqYqAqQrKdMmKmKgKmKhCQqQqIqQogPaktRqYFQh6tEFRAogFEh6KmK8AqYFFCnooq1BFoqiiBk0FMW6Ai0wgoiMYt03apW3TVo0yKZDdumEFL26Zt0xWw6UdBQUo61BQyUZBQkFGSiQItSAqIqYqEJAVNRURUxUAfn0VMVAVNRWU6hNamK8UVICiQ9FTFRFSAqAPRRFFQFTFQhrOgeC7mpsecLiICSFDA52mGOOP8AirNf2dvI/jptmCdpkYxA75+fzq7PiJBYAVoAwjjKx+EY5JwTHxRz4l01vywXY7Vn/wCXGfrk+1Y46yDvd2ZdKk08FFb/AGeMeL0ZPNs4AP8A3Zo6fs+XE3XY/wA0KFH6zTuo8d6ddw3tkHIHH0EzSl/x8lplVluZEglR6sBhB4+SCcZ9qaOoi+r+hXK66IYX9n9vu9yOOVyfpGK4eB7IBJe4fYmBH6c1R9Q8bNcu+cu9Bpyd6kyrBpUAgdxk8GAJqVnxlcv7wdP6bQV2EgNLNMAHkiJ+2OKMqsdt8i7s2wWq+FbFt9tzzGDIWRidqCIgsRHNPdH8KadrKOQz7gGksRg9vTj4rOdW8d+ZaNyCELbVMD07SoIjvJnmJyKW0X7QRbUhULKCSQA0KDnLRxMnPvHaj2tnlOwV7yxY2VzwzpRjYf8A8jf7/Q1IdF025R5eZzloJgRP5g1841H7QnDzB2YcH4gbl7Tj5xRj+0RvMQgbR+KCAdwYf4KkqrXCZFBPGCy631K0utW1bUqrblI7b12kMIxBEjFP26wfiTrLXL1m9tCkLvQgggge+cH49mrYdF1Zu2rdxgAWWSBwDWjTS3RyUaqNmpItEphaDbFMJWkxhFFGWhoKKgqECCpgVACiAUQMlUhUQKkKBD8/KKMi1BBVhY0LMsg1jlNR5OqAUV6RUrQU43QeKc0+lByTgGKV1EhXNCAFEC1PUEKeIHvXk4ntRU0yRaZ5FTRCTAyewHJJ7D3ry02aJoL5UXyDDC0Sh4P4k3wffZu+01com6GjxubN10foVwaNGZIfzHZSxA2LhTAmSZE7fzoaeHCZN24WZhIChZCx6jIIgROIPfitDoyFsppz+G35axycIVMgRgsFbnMV2rUWlm2v8Q4DmTtJ9z9Yrz+q1CVS8Hj1x/Zbp6Ep/Fx5mG13h68ty2LagIEAM7d7Lu3MWXdGTIwe9M9N6W0otxX2W7W1yu31Ibh9LiDMqAIn39zOitaVXA8xA1zGQIJnM7yOJFNamx/BFtlI826AVGSwJ3GT8gfkKrWpqyW3j5CvTaeDdpXfXyTv/Bnz4ZTdcKAWkZVYbVwRkA9ogEyOZHPujptMLQNmybp3Mpe6wPpABAO4SxEzgxlszOd9pOjPcIAUraQbVJkSMSPnj9KV6p0fSrJuXETG2N3qM+wGT9qspSrLnMfH1+SuotLJYw/A+ddU6PdfzhbG5AFZbdhwd4j+G7kww9MYCjt8wrc0ht27doobJKHzWM/xN0jawHqie5/SK2Gq63p/M2aYBri/yqYO7bsDZySJ+P7V7p7N1yr3WPdDbS2j7hDZ3MPSG5+h5rQ9Vwsr7irQOaVmZTR9P32Fa1uS4jGbRWbZ2gsWDsCOeDMYHtSnUPDTXNhVBYPcs25mQsYJW0pAIHvHFfT2IA2BYTaNttcyOx4iDn4gYrP9O6dqBaZv4dowQYthYA3ZEdpJMH3+aX2yV7/T13FkdCovLPnHXOjX7I9TF7SYVpwAx4GT7Ditr4DVv3VS05ZiJ9pj+xqx6p0RG0sX7m5ZBd42hWaSuwjLGd3sMjmqfwt1AqzWdh8pJK3T3yJwBgSWMzic10dHX3u0ufDgx62g4R93K+/0NjbFMJQEpha6ByQqiirQ0oq1CE1qYqK1MUSHoqa1ECpCoA+BJVz0vUAYImqcU7oXMgdq5tVbonTqOyuPf+jArcuEQA1dbQWio2+meZ96tdWdtuUbcSOOayusuM2fniq42lG9yuOHcj1/UM1zy8EA4Iomos3LdpSHBDYI7iq3U2SG5rz95IETTxirJIeMbscVmUBomvov7P7nm2X4gMFNshckzJypmQV/I18qTqbqcGfitv4O6gLrbI27vTKsQSSCJwQZE1bWjKVNqLsbKk91O3XvPsKaKxbO9whPJc8g5/3OaQ8Q6nR7N7mQMSCc8Ex7xXzS11qztKiwz3Ygs1wkexJLE/WajrWfUGGZVtCSLayxP1cx39hFciooJWdreX8Gyl+n9n/kdvXmbp/FdkWmveWzKAFXHIwRK8j8Q5jn5pO/4uIUNbQXbj+qBkIBxO2Y+lUtrpLEqC3CgEgANtXgE9+Bz/Sp63QKskszYgQ0fUDbzVMtRRUsJvz/AKNcKelpri/2QXWeIupXHGQEnhRtHxlyT/4rOt0DUXrzOwR2Yn/6jAgbvYAjj6RVxoNClwMx82RyCzLtPcETPBnPY+1O6botvd5hd1Bzg8iIj3HH60ZatxfFvNfkenXov4Ka9fMzOk6Nf05OxkVmUru7ieSDHPI+5ppNJrlVk80HeIb1CcqFjPGBGK0V3TqVyH29tw7fX+9GZ7XqKjgZE/E494gd+4ql6yrfi78jW6q5UVYoOl9f1Wgti2bS7Qcbse2JHPB/P4q80v7RrTYv2CAedsOPywaz97xErO1u2WDBtpVlJ5JIG4fXnNHOms6gQ4thjxBAYR7EQ0/FXyquKvVhZeuhmlPTVuYZ70zUf+taHU/w7d1QTwpUjMSMERggH7V8s1+uRdVda3bDIVAYQEht0FlIwOYn5rQ3ukrYRrou7Ng9LugY7hkEFhBMwBEVlB0x7S2r90W3tswAUE5zkHHBjmtmlnSk7wOVqNNShLfeTxhM+q6fgd8cnn9MU2gpXTEEDb+GBH0jEU0td082wq0VaGlFWoQmtTrxRXoqAJVNaiKktQh8BFXnS7S4LjFUtoZFaLp9hmIBIC1zancdKrxY1/hjoNm5pbtxpxMfECvm2s04DMA3evqHTuuJY0j21HrIM/0mvnGrcZJ79qum0oIyU7uTM/rbZB5oG0xT3UgcGMUqPpSo10+RA81tfBmie5t8ohWUhizcCDMxyfpWMuj1Vf8ARuoGzsdeVMxMSO4PwaarvcGqfxWxc20YpyyfR+p+RYRyiqGdiSYJ9bTjuR39IOKDpugamS3mDHEAgTBjE1m+meJGfUA3VVpP8Nf5VbIiCeWBjcT2FfU9JrbaM8yQrGR/2ZMfBz+Vc/S6aVJuNTLeW+ToVtQoRSSM3ct6pLgQBGhsTP4SpyTEchv8zRdXd1gAK2LUzAMGCMZJnEmPcYrSX9ejql1V3WyBciYYCAeBnvx8U22tsMO0iVyVA7AgCfn9K09lSi8JX8jN7XfmCsYq2dU91XubQWXaQq/jyYnkGD7dift51Fb4YEj0jfCgfDE8d4H51tW1FpV/EkKD3HYSZ9vtVXo9alqzN11uXXPmLPZ7gEIq8hRMyeAT3puyovMkgLV7fhhb19jAanW6k2ze3EKMQS0AiNvNF6XptRf2lZCmZbjbggE+8nt8V9F1Q0rp5bXLbiBIJUAxBJifcUPSarTKpBu2cYADLA+meBP3z7Vbenzg0P8AUmo+7FpmTbwdstybt0cTAXPacj3/ACH0omi8CIQPMdmbAmQMwJ/ua12v63p1UAXrRBPO4en0k8DnMfnQx4g0ykg37QiJ9QwTJ54qb4vFzG9VWav+DH9V8DIwCK7SpEB3JH4s4J5iePisv4w6Oli4jT6SDsQdnVhzmAIn9a+g3fFWg3qz6hJWSkTgsCMx3g1808Z9UW/eLLlB6t8zIIACj5BH/wC1Vu11YXtZyT3Gr8G9WW7YAJgodkfA4I+K1Fu4DwQa+feDum3f3cXFE7txz7biBVxa1pUw4imer2OzRl9hU8pmxQUVRWasdU9nqz0/VZGRPyKthqoS6mepoqkS2FSFLWNajcMKYrQmmZJRa5JTUlqG6vZoinxe9o1WM1Z6K8oAWCZ70TxLpkEBeZqq0yNuOYgYrl1M5OrVVnYuNVqiA36VSfv6s0uoxiiNeYoR34pS7ZjkZjii7NK5nSb4F+qahS07e3HtVbbaRTF7ap/CSY5pSyOaeKwW02K3x6qsdDBABwPf2+fmp9B6YNTqVtM20bWbsC2xSxUE+lSQDliBW30fgF7w3KgsoDIht29CCQA8EO4PLD0wwEmKsdRRdrM006sYyyabw70rp5tWFOnF5mteZ5uzaCQxGWkEMY45FN9S6JpbuZKsok/xSfSGmSJiDxnEGKl03TaixoltptLW1KhWUKWJBIEl4OT+ITxxWa1Oi6jeKuyqj7WQ7SOGwVBk7h9sEd6ybvfzx4jTnKSbTbL210nRsMW7cCCWzwfTgzGZnFL9S6Jo9ikLbQbwOC0juI9/n3iqvRdK1iMrFQu30bTtHoaJFssZBJkgQY++EbOjv2/MuwwePLW1bz6mY+t5PpMTBwJZeOxVROTVkUKU+MndW6QlgXL1qyt07t0E8KcEAA8CJMjuPY1d2+mdPNtbt21bXcoMsMGf69qpf/b3lWi4fUtuIUqggkkcl2YgATGB2p614Ldxu1LkEH0KzkgLHO0KS7CD2xAxSqfl+SOU27ZuXOhs9PcFUFsEcoUAgGDMd5kH2qWr6ZpEGVUKBLH0jYvY/P8AxVKfD9q2iXYBdhBZgVWI5ZR6uwMSOwJEVXajpr3LMecoRlIJDXJZf5W9Q9XbEYk+1J2ycrKwzjVjhplha6Lptj3Bd3K1vcGKqoWQdrKQslo7doGKDqX0iKhZJL52bRMkCYx7kfOfypk6R5ViPMUi42wRcUhG5JiVB2mO/wDej9Q8PEKrtfa6SilBZUsSdrhoE93AbH+lhBq5VNzxb9/ILhOK964XxT0ax+7l0UA7EZoPG11gCfcF8/SlU8OaS2FLpcZSA2HP14FVRS/eVrNjzbipCugUH07pO6MiDuHqOYq96drmYmxchLijAzgADB3fzd49oNGU3CDciU71ZKMeTadE12n8lVtEKoEBfaO2a7WaS0/YV8+6ij712mIOduJ+tEHWbttSp5PH+81UqsZpdUO4zpOzwy/uaFhu2fTNJPcdPcUDpfW8BXf1VY37pZpABEUJUr5iXQr4yQs65XETB9+81aaDqty2ILbx881Q3rYEwIP6VT2/EZQ7SAexqRdSDwScaVRZR9V0nVEcT+E+xpxSDwZr5da8QL3BHxVnp/EotcNj2PFa6WrviSMNXQdYMX65pTuae1Z66ACJMweK0nU9dvHGTyazoDISSJoRTtkerFyyMfvCEEhTVdqL4OZNcepbRAXNV41UzIpXB34M6hkgdRkgjn3pO0ZNSuBmaeDRRbCHJknsKuUbDp2G+i70uMbflktbKt5gkBJUuYEkyoKkQZDNivsS623Y2tdKjeu62SOxwVS2s7AIiPefavivRNNuvobh2oG3HPO31BR8kgD719A1+s8zyL2C9lG3DaXm61xri4GYYMSPYrFV6le5jnobtLo5V7zVsd/in+33NY95R6oZIIBMEBo/ljlhngZk/SrPSaQtEEsQDyCsgkjmJHxEHNUPRfFm8jztHeMAetUwJPqkMexA45+1ae14n0zK2zdKrJgExMiDtn1Y/D+VcmOmm3eTv/000XqIJ3p28uAFpZZplUQnc7MTCxkAnPMxFVVvWI924xkAkABhtmBAMe+J+AaM/iLTIrMqP/p9RC9hxvjP4fmsle6qf3k3LfLALHmF0AYgGAAJIMnEd85ijHSzks4Z0IwrN3UPDP8A3qaK+AlgMXcKrH8DEPcwYEg+5iJ7fNS6dbVwlwkhhLLukkTgnHIJB9ufpVHr+totu3IDm28EAgoQy5I2wczuE+xGYq413imytk/hZ1aNu0hlWSADK4aPjGaSejm1b8+BWtPXpy37b39dwHWa9zqFCHcqIdowN57j8wZqOn6IxEXCVRWLAyTvZjIMkZUZA9ySe9F6N1/ROl0rbZCo3MSNxO5gJETHJn2E9qlrPGSIstpmCfhDyMsv8sHiM8VKennFPBjr0NbUltgrW8iHU9GUEXAoTPpGTcET3yOJxHFVKKt022u2yu1oJYRb2h5AC53MJMdzM/Rfo/iobzcvkxO2Ai8E8iO4HxWrudR6bdA/ilZIYDIaRMQDyfipCi4O/wCRKtDWQUVUV13pGS6npr2pVkc+Wrt6AVjYRj+IpP8AEBEAscjGSBAzXWNNdt34uWmRcKhY+qLY2yCOTAE/X2rW+Kr37tN615bKJzcRtxOMFgYkk+1Vdzq76uyvmjch/AEw6MBgqx/FBnmMY4wdMZytu6cevwUQtuyrMnobM2TJBliBGcYIn5zSuqsq0K+SPalPDTt51xGf1MgYcASMGQMcEflV29ja4ckEgQRVE1KnNtM0PUwlTszKdU6XGVxH50DQdT1CDmQO1aTqOk3yVyKzKja7gCDB5PBrbRqOaszJUjBP3GW13xIjWzJKt3+ay128pYkHkzUryscMM+9Lfu351pSXeBNjdq/7nNSv6gtkmq9LBnNPaZexzRcVe5NzRsv3ia8uOpOTUNU53HiPcd6UL5mrtmRFUurjFyzZMyPvVfe0lmcE0ZpbFDuXFXGJo7ULvvyKtpUFFsaUHtTQ0pK7hxTek6kUBBCkccU9rC4ZWroxPcVruladEsC5Yf8AjLtZgRO47pCxgdiOeJqqs6hXPtVp09iL1tViGIUmAcE9vY1l1VKdSK2OzWfPwZr0uoend1w+Qup6zqSVF0fhVlhMEkiAGIMjIHBBifehL5otksyoGUA53M21twnc3Ex27VedT6Jetuptbcgn1DFs4MGCJnPPEVX6noWu/G2oEAboCgCR7e1Y4x1M+q8/SO5LWRStFpLuS/cTvaMkbQloAwTsXJwDzJgfSJiu0/SFcwQJjEn0jPt+dLr0vVuTuHDblBuEzx24jHYe1CFzUwzqgXarbhxBGSAAf61XV0uqlxJBp6uT/wBi4TpNhLZ3rLEYAb0zicRIj2k98waql0MszEY/EZJ7cEwcn61XafX3CA0F5HfsDwQJ9xzVxoeoretsEtENtzk84gZ5JM/FK9Jq+W/uR6io8Jv6kBo1gkKuwR6m4zjvyeRRNdcUgI8BRkA5iYyM/AyPakteHZDbuLdCboaZC5z6RtAJPHapBbREKrFR2IkgiIAj859qD01fbbP1KY6ms3m5DSaRPNHksQwMqYxM45+Kf6Z0wWXLEm4ux1IBjLAjH094pA622gmCCOwHM+3uRNCbUuRvVfUCVaeBKmY4JwQfr9KEKeqvjHmaO3qNWlkR61qtTua2bhCloywZYAgeojOB94pN9Xc0yrbt6hHt9yEjbn6yaD1W40eXcLJPqEjt7ED75+DUegdIW/bYm4VYNA4IiByP+a3Qpu1pWOZqKsJS+HIKxqmuXPM3QQIwIz2AFW1rqLAw7SPf2qI8MslvJ9Uk4JiMRzVdqdI6cyaadJPgqUFKFhzXa909ds8fkRVPf1pa4GiJ5+9Evv2B+tDsgcUsVtWUZY0tryEIkSZx/SlheO4DgcU75W4RMUhrNNAMnIp4yg2XS2qN1yTLL3ORURqQPrSKPXKKu2pFO5M3N201BViO1WKWCy857ionQtG6CV/w1buZV2asK3LhGdo4z8VEW1aJAzVjqNQhX8IHb5qv8vuBj5pk+8WUUsJhdYGUAKfTSvIzivXczj/xTX7oxExJotixiBRBgA0015rRR5MqQwHaQZrtNpXkSI+td1AvuVdsk4EZk0nLLLWR9M6lOpsWnS6iSUuH1wCAZI57kfoasbCI9poIYFSCQQQcZyD881U+CdMjaUMVH+nIHAGe3O7ef8FWdtLUBH9RWTtAAOZxjvwI74rPGUuCye1Cmi0jWz5aoNgUbTIJ5YEH4ELn60PWdDYNuTaA7AuJGYWBE/zSB9h71dp0S1t9UAyD6gCQCQYPztx9aKmg0qkE7WLZXdER9Dxgn9Kf3+5fX+Be2Syn9v5MH0vwmUuvdtn+bNtoI9ztb67cHjNXXRdCtswqn1ljPpPfOR2mKL1fSWl8y4tpbZWMkHZuaFmF57yfrTnTtIq27e62hYDsOAeYj7fJmaF53x6+xZLUbl7z9fUld6WGIVgfV6jIxIGN2OaqrXSbdv8ACpCkmTGPw4z2qzHTkY4dxBjDtt5PaRmD7VC7062AzDf/APG5ckkjMiTJ+3ao976evoIqqXV+vmUOn6XaNwgDdHtwskMOMAH8zHtJqOqt2/UqfilZAWY34B+wzT+l6U9nzAblw/h2BWYKA34VkjO0R+f5A1XSUuM677p2xbcB4kbSR7s3JHOJpdsrDLUWfJ8v8f3bW/cn48IwnIhSeOP5vzmqXRXG2KUkRIZuBzIr6hd8IaORKsGgSWO8jjgGM1j/AB3oLdrYbchWLEgfh4XbEcT6jFCLtaJN29uQla8R3ZAYggYptNctzmKy27vNcL1WOKYu9rqaTW6JScRVO+nKHFATWsP5jXP1Ez6hQcWOq3eDZ2VjnmuvNPfmvLt+c9hQL18HigoiSkuga1YFRVgDQFvkCvFM01n1ApI+/wCh8MKXIEHEwSJAj2PtSPX7i29MwRCANyEbY3P2b+/0qNvrmkDq2ZWDvKtuM8rMH9asNLp06jbDree2yOYtjbJ9pVucAVKTcn1MyqS5kfOumWla4DdJFtT645jvE96H1O8DebygRbmEnmPmrHrZ8q86mXYGGBEGfoMUhcO6IWCas6l1sEbbbGk7SfY0S/125+EKsfH+9K6iyJyZmlyCMHn/ADFOLlFva6o0CQJ9pk/emrD+ZftAEK5cCTwJPNUunGZ/Ot94W6HdR1vNtW0YY74LMORAIxmKrrTjCN2PTjUm7LJpemX20ygXN2pLNMjZ6TtCj0kiRyfvVa3iS8C7furggn1naAwBBWNxmBAOAeKuL+ps29zFhuILgMfaYhTEiTFVadL1Gr3Oj21UtjeSQAPYAAzGOYrg+01niOW/Vzr9hpuZuysUF/8AaIysN9t4OdvfJK8GD2/p8Upq/wBo5c+m1u2bgTPYnsMY+eOM1ovFXh61bsO2ovKygTt25AGYBH9wayGh0asznT2FuW2MMu30qsY2O7bWyOB7jPtrp6i3x3XzujJLRqV3SkmvKzB9V8b3L7LDFNu7eAVIJ/kPqMe/GZo3/vy5d2eWHQr6S+AkQcEE9xPEH5qzHha1cz5bKTmMFjEM34vn3M/PelrXhmzsm0qshbJKnzAOZO6V5I4AFWqtCXV/Uzey11/qBXx/ZB8s7ypGTuwMTO7lo+Z5qyteNlLK2SGBMEqY7y2IWQO3vQU8NWg9w3EZQsFWX/SVhQqhDvJP8sjjMUrqej2CN6IxAG1/T6gZMtCuBHbuMUnbRtF7n8/6/gVQlezj9iw03j03CoVSVb1TjIyAACQZBXj2NJN4/tA3IwCAAYyZz29if1+K5PDVq8qvbd1eM7iG78HcDHPaq3qfhN/VubdCEIv+k8jaqxEx2A7Ui1MHzNmt6GrBX239fUbTxQgLbrm2SBDAcmZjHGB+dY3rvWBduetd6LK2zEELOf1k/emV8Nan0ts8rO5izgED+ZgZ3RHb4oPTnVg6lPNW3JMGCVmJB9xzWqlGN7p3KJRlHlWKbUWlObZx3HcV4uoEAZH0qw1fSCCtywGa2xgbolWHKP8AOZnuKF1jpRsBJIO8SMccz9e1XOcbqLeWJ03IRu3PYz9qCTXV0U6VhG7nkV6or1UrwLRAEVRRLaCo20qx0+jmgMlc197WkCBGMSa96P1pkYk3HQ9ipxSmpdDxn2ikLq3I9IH55+wpugbq5p7/AF64xze3zkG5bVo+jRI/Og3NWpBDJbJOdy+nPyDiq3S3NtsG6pAAgFRMSxOV7n71a6fTKyNc82EAM7kKsCBgbeCD7zSOdldsZ7EuLFTrLcEEEccAzFdaUxkAtkzM1z3AwkkqOwIg/wD280703rKW9yhJkbGNz0kqw/CsNIn3ntVqZTLwELNvJJbv7Y+lbnp3VFvXVQPvtWlEnu7QNo2jhRnHxWQ6ibfmk2LZW0QIlpIMDdnmJpYL5Z3IxDR2MTWfU0lWp+PS5dp5OMtt7J2v5Gov3Bb1YvsLrk5CkcdhAJELjArTr1i5EpZdQcfXHPxXzpfEj3GDNAcAKIG4tHETxQuoeJNTv2epSMeXndPuQIOOe1ctUKjVuGaV+lahT3Tkrd76mu1OlbUuP3osVAjy/czPq7L2q6TybNnnaqRtQRwJ/wB+9YDpfSNXqFF0aiEJInexIImQVnHBrQfuK20CeZJEEsRuZjmeTC4+aw1oShJbpry/J0qVCnDidy46Rd3XA7Hb69yqT2MYP2ihnRJaZba3Gbe5Eu3eCdsj/pBx8VhLvSLkkowcyCGLnd95+au+kW9XbLObYugKsKzAjdAAYT9PzIq/s6Tjberc9xuULe/GaeOC51RuXNQi2oe0iEswPJJMZPaP7UdtAY9Sg4gAQAPy47flVJqfFd6y7A6eSQCSDjdGYO3I/wBqRt+NWiTY7/6u/wBxzQencmrWKYRrvojYt0wKjbro/BIVRgExjPJFZHrPUmtR6C0GCAZZjAPYZOatNHrG1Fveyi2vfMsFUFmY8ROI+lZq512/cus1lBsyFWBgD+Z5HJ5n4jtUjQ9/pZFDoVN//pUsXHWOk2xad7Si1cZPUoyJzPAknMY5kYr5kztaZ0DZDNOCCREdxI+n1rTde12oW0gafMcsVXgrbxlQDgFuJ9jWf6mmqv7WuIW2iAQBxM5iutSSirN4feczWOF7LNhex1IqYk7SQSAfaRjnOTn5rupa03CJJx2+DQ9RpxbVcgkkz7gjkFSJFJs+TWhRTe4wqWLE99dQ5qQanAFQzgVJFzUbag8HNFtWjUsNcOlsxxTFtSMZ/OoW93+o0xzA4PvRRMWwacWChAUWziR3GfczQdSSzE7flgv4R+uKHd0t4sYBAjBiQPpH96sOnIbThu4Gc8n5+KaoCg027PATTaSULFHZZklRIEDg9l5qu1ZFz0p5iiIaXBMTMKAo25g8zitc3WmO4PaQrc9LqZVTwMhIjgZ+KrXFkXbnlWUcAEr5guLbJUTA9cgcxjP61ncs2a9eJZNLqjLoVtiIP3nJ/wB6Hb107twWGXbJQNt9o7j6itrZ6OmqQP8AulsuQCPJe7bG0mOWZxPPpC/eqbqHhBrdwszeXpgN03D/ABAuPSywPVJjjuKtUotGeVTNjMhLlsxvMRIIypB7if8AMUw10MMtn8hXut0q+Wb1u6HCMEZAjKE37yu0n8a+lvVjMe9D0WiN1ZmBxxVl0SO5j/RmtebNxgq8/U9oI45n7VqdF0q1c23llmLDzGBBkEnbk9sTNYK5pAjRINXfTvEdyzbW1b/ADuiBmDPqPJ9qyVKDdRTi/l0/s6VHWuEdk893gbm/0VEBuWjB3c/zZnE9+ePiqzUeH7rSfPfP/SkZxEgVUa7xZqmVdvlqJLNCxuDCAvMr3M85pFfH2oRQhRHCgKGOCVEcjInmndCnJ7pRTfkiuWsqcFrqPC2tRg29XUZgCOOJg8fevbnUepMWQoCAuIgCfr759qc6Z+0e28C5bdR7AAgfccj7UzrfF1qYS4ltO48q4zN/QUktNRkrbSQ1c48r5mZuazXWod7THP4QO3ywmPyr2/4luq+21bYAckj1AHnaACB9TNavReINIy7TqFHvuO1vr6h/kmrmxbsPtYNbIOQVdTI9/eq3otPdPaXe3PqjCf8AqB/dHzed7x2gsd5CpyecbiQB7wfisdprZZWt3FcSccgDtMRn3zX2mxft+ebQUBFtliSR3gjHPANVNxPMuBraKq7lJ3iAVPMQfarVRpweOoktT2nMcLxPnmmChtxS4ScBm7hRAwOMCrQdWKWjcFh9oMSYj3x74Bra9V0FkbYAMsFERgkn39s4rP8AirSizZcjcRsJOcfkcc/1oTowfQeNWm42SszEeINTZvr5qEBxG5TgnMfeKzlSRCeM0zb0ZPNW04KC2o585bncBbtzTK6fFO2NHt5Bo/lDuKssBFdcslR8e9O6e0CBOCP1ootAiOfgf3qJ0G0zJHxOKJD22AD7j2r3HY0TyCSK8OmPMUCG/W9ZSB5wPYhZmDEgg8f80levpvbykJnOf96J1PTWdp2qwY/PA70lprZ8sAKY7ff+/FFtS5BGLp/CFudQVRucEnsB/kGlm14KlmRp/ktARuPu7dlHeMmcRR9RoDtkrP1944+KrNZpmjkY7c/3qOPch1JvlhNUzXFV2O64IKiYCbcjywMAjEUU+JfMtGxqVN1SQWZX8u6QMhS5DDbPaBS/7zKgFIYfSD255z80MdLa8R6TvPCqB+ppIprlD1NkrWeQw1WjdWtobtgMu070S4mBEnbtaf8AqgkScUrfvm1aW2jLBltykwwnBGAR9CJEZoF3ojq4QZY8Dk0bUaK4BbBUiEK/fe5P9aZJcoq2uLK4HMzNHS3tznI4/wA4q00FgbhvGB7R/apb0yNufpiPf/Pemv3g2lba1Qyo5MYkfNRbS78Dk/p96Ld6cJ3KRznOZMjHsOKf6d0tokBgORmZnvStjpAOn6fb6Z+4Ez9YH9a91unUgesTOPT/AFrrTMHZWUhV7xk+1E1qtjaAe+RgD8qKQHwVLaYltoZWk4j+sQCO3an73TyEgXJjMRtPIPJ+aBY9JaBkjkfH24j29qf05YrlffP/AIoMKZW7bgBO4mcHaMmZ5I5puzrb6jaLzFTBIDExHH/bE9qnc06kH8Q49/ePyqr09iSYYqOJ7/mBU2p8k3WLJeqX1gWr5wxbMH1E7jEj59+5r3qXUb9635V26WUwDhQTBkAkCfalkYCQcqfoSCO4B+1d5qgldxz8EH6zMUHFBTEk0IEgCI/OpjTzAX6R/wA1eN0p0IDgfDDgzxB/3phekcSInmCTP1M4obguBRrpoBMfn7e9RNsT/mavn6Y0QI9oHP1zms/qv4ZMzinuJawRLMf8Cirp2OYxOcEH/wAUDS6ndkGY7e1WP74dsEjnj/eKgBQac94+gpq1ZHA/Ol/3gmDn2OKf0OmYgOWIU4jn8/aoHBounKCMic9/tTVpRBxwuPjPaurqrXxFj+FgNQZYzmBicxgVneo/gP0P9q6uq2XBTD4mUd9juicbRWj6KxCEg5znv+ddXVU+C6HLHVUCwGAhjMkcnB5Peq/eTp1kk4P9TXldVnQEefkQ0x/hz3iuYfh+Rn5+tdXUJcAXI7o7Y8p8Dle3yaevjap24x2x2rq6lQzKW4x3TP8AKP60HVGTn/V//Jrq6p0IuWLaMepR/nekOqX2FyAzATwCRXV1RcEkA0uocnLMee5q2udh22zFdXUzK0R0wkmfemLqDAgRzEd8V1dQQzLrRKAmABj+4rMdRuEXxBIyODFdXUGSJpNcozgf4BVPrOw+a6upgFaUAGABn2pjQCSZzjvXV1MhGM6wQABiYmK7XCHxj6fevK6oiS4P/9k="
+                alt="Grilled Vegetable Sandwich"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Sizzling Sandwiches</span>
+                <h3>Grilled Vegetable Sandwich</h3>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="cakes">
+            <div class="gallery-image">
+              <img
+                src="data:image/jpeg;base64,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"
+                alt="Chocolate Cake — Ganache"
+                loading="lazy"
+              >
+              <div class="gallery-overlay">
+                <span>Cake & Filling Pairings</span>
+                <h3>Chocolate Cake — Ganache</h3>
+              </div>
+            </div>
+          </article>part 5
+
+
+
+<!-- =================================
+     TESTIMONIALS
+================================= -->
+
+<section id="testimonials">
+
+  <div class="testimonials-container">
+
+    <div class="section-title">
+
+      <p class="eyebrow">
+        WORDS FROM OUR GUESTS
+      </p>
+
+      <h2>
+        Loved, One Cup at a Time.
+      </h2>
+
+      <p>
+        A few kind words from the people who visit us often.
+      </p>
+
+    </div>
+
+
+    <div class="testimonial-grid">
+
+      <div class="testimonial-bubble">
+        <div class="testimonial-quote-icon">"</div>
+        <p class="testimonial-text">
+          The Dalgona coffee here is unlike anywhere else in the city —
+          smooth, not too sweet, and the space itself makes you want to
+          stay for hours.
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">Ananya Sharma</div>
+            <div class="testimonial-role">Regular Visitor</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-bubble">
+        <div class="testimonial-quote-icon">"</div>
+        <p class="testimonial-text">
+          I came for a quick coffee and stayed for the pistachio croissant.
+          The staff remembered my order the second time I visited —
+          small things that matter.
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div>
+            <div class="testimonial-name">Rohan Verma</div>
+            <div class="testimonial-role">First-time Guest</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-bubble">
+        <div class="testimonial-quote-icon">"</div>
+        <p class="testimonial-text">
+          Céleste Amour has become our go-to spot for weekend mornings.
+          Calm, beautifully designed, and the paan cake is something
+          I still think about.
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">M</div>
+          <div>
+            <div class="testimonial-name">Meera Kapoor</div>
+            <div class="testimonial-role">Weekend Regular</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+    <!-- =================================
+         ABOUT
+    ================================= -->
+
+    <section id="about">
+
+      <div class="about-box">
+
+        <p class="eyebrow">
+          OUR STORY
+        </p>
+
+        <h2>
+          Coffee, conversation & a little romance.
+        </h2>
+
+        <p>
+          Céleste Amour began with a simple belief:
+          that the everyday deserves beautiful moments.
+        </p>
+
+        <p>
+          We created a space where carefully prepared coffee,
+          thoughtful food and quiet surroundings come together.
+          From the beans we select to the pastries we serve,
+          every detail is considered.
+        </p>
+
+        <p>
+          Whether you are beginning your morning, meeting someone
+          special or simply looking for a peaceful corner of the
+          city, Céleste Amour is made to be enjoyed slowly.
+        </p>
+
+      </div>
+
+
+      <div class="values">
+
+        <div class="value">
+
+          <span>01</span>
+
+          <h3>
+            Craft
+          </h3>
+
+          <p>
+            We value precision, quality ingredients and
+            the quiet art behind a beautifully made cup.
+          </p>
+
+        </div>
+
+
+        <div class="value">
+
+          <span>02</span>
+
+          <h3>
+            Connection
+          </h3>
+
+          <p>
+            A café is ultimately about people, conversation
+            and the moments shared around a table.
+          </p>
+
+        </div>
+
+
+        <div class="value">
+
+          <span>03</span>
+
+          <h3>
+            Consciousness
+          </h3>
+
+          <p>
+            We aim to make thoughtful choices for our guests,
+            our community and the environment around us.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         CONTACT
+    ================================= -->
+
+    <section id="contact">
+
+      <div class="contact-container">
+
+        <div class="contact-info">
+
+          <p class="eyebrow">
+            COME SAY HELLO
+          </p>
+
+          <h2>
+            Let's meet over coffee.
+          </h2>
+
+
+          <div class="contact-detail">
+
+            <span>📍</span>
+
+            <div>
+
+              <strong>
+                Céleste Amour Café
+              </strong>
+
+              <p>
+                34/7 Bloom Street,<br>
+                 Bidholi,Dehradun,
+                 Uttarakand, India
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="contact-detail">
+
+            <span>📞</span>
+
+            <div>
+
+              <strong>
+                Phone
+              </strong>
+
+              <p>
+                +91 98765 43210
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="contact-detail">
+
+            <span>✉</span>
+
+            <div>
+
+              <strong>
+                Email
+              </strong>
+
+              <p>
+                Welcometo@celesteamour.com
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="hours">
+
+            <h3>
+              Opening Hours
+            </h3>
+
+            <p>
+              Monday – Friday
+              <span>7 AM – 12 PM</span>
+            </p>
+
+            <p>
+              Saturday – Sunday
+              <span>7 AM – 12 PM</span>
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- CONTACT FORM -->
+
+        <div class="form-box">
+
+          <p class="eyebrow">
+            GET IN TOUCH
+          </p>
+
+          <h2>
+            Send us a message.
+          </h2>
+
+          <form action="#" method="post">
+
+            <label for="contact-name">
+              Your Name
+            </label>
+
+            <input
+              type="text"
+              id="contact-name"
+              name="contact-name"
+              placeholder="Enter your name"
+              required
+            >
+
+
+            <label for="contact-email">
+              Email Address
+            </label>
+
+            <input
+              type="email"
+              id="contact-email"
+              name="contact-email"
+              placeholder="you@example.com"
+              required
+            >
+
+
+            <label for="message">
+              Your Message
+            </label>
+
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              placeholder="Write your message..."
+              required
+            ></textarea>
+
+
+            <button type="submit" class="btn">
+              Send Message →
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         ORDER
+    ================================= -->
+
+    <section id="order">
+
+      <div class="order-container">
+
+        <div class="order-intro">
+
+          <p class="eyebrow">
+            ONLINE ORDERING
+          </p>
+
+          <h2>
+            Your Table, Your Coffee, Your Moment.
+          </h2>
+
+          <p>
+            Place your order and we'll have it prepared for you.
+          </p>
+
+        </div>
+
+
+        <div class="form-box">
+
+          <h2>
+            Your Order
+          </h2>
+
+          <form action="#" method="post">
+
+            <label for="customer-name">
+              Your Name
+            </label>
+
+            <input
+              type="text"
+              id="customer-name"
+              name="customer-name"
+              placeholder="Enter your name"
+              required
+            >
+
+
+            <label for="phone">
+              Phone Number
+            </label>
+
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="+91 98765 43210"
+              required
+            >
+
+
+           <p><strong>Select Your Order:</strong></p>
+
+<form action="/submit-order" method="POST">
+  <h2>Select Your Order</h2>
+
+  <!-- Signature Coffee -->
+  <fieldset>
+    <legend>Signature Coffee</legend>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="iced-coffee-classic">
+        Iced Coffee Classic — ₹180
+      </label>
+      <label>Qty: <input type="number" name="qty_iced-coffee-classic" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="dalgona-coffee">
+        Dalgona Coffee — ₹210
+      </label>
+      <label>Qty: <input type="number" name="qty_dalgona-coffee" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="caramel-iced-latte">
+        Caramel Iced Latte — ₹220
+      </label>
+      <label>Qty: <input type="number" name="qty_caramel-iced-latte" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="iced-mocha">
+        Iced Mocha — ₹220
+      </label>
+      <label>Qty: <input type="number" name="qty_iced-mocha" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="affogato">
+        Affogato — ₹240
+      </label>
+      <label>Qty: <input type="number" name="qty_affogato" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="coconut-iced-coffee">
+        Coconut Iced Coffee — ₹210
+      </label>
+      <label>Qty: <input type="number" name="qty_coconut-iced-coffee" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="honey-latte">
+        Honey Latte — ₹210
+      </label>
+      <label>Qty: <input type="number" name="qty_honey-latte" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="brown-sugar-coffee">
+        Brown Sugar Coffee — ₹220
+      </label>
+      <label>Qty: <input type="number" name="qty_brown-sugar-coffee" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="chocolate-cold-brew">
+        Chocolate Cold Brew — ₹230
+      </label>
+      <label>Qty: <input type="number" name="qty_chocolate-cold-brew" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="vanilla-iced-latte">
+        Vanilla Iced Latte — ₹220
+      </label>
+      <label>Qty: <input type="number" name="qty_vanilla-iced-latte" value="0" min="0"></label>
+    </div>
+  </fieldset>
+
+  <!-- Croissants -->
+  <fieldset>
+    <legend>Croissants</legend>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="butter-croissant">
+        Butter Croissant — ₹140
+      </label>
+      <label>Qty: <input type="number" name="qty_butter-croissant" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="chocolate-croissant">
+        Chocolate Croissant — ₹160
+      </label>
+      <label>Qty: <input type="number" name="qty_chocolate-croissant" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="almond-croissant">
+        Almond Croissant — ₹170
+      </label>
+      <label>Qty: <input type="number" name="qty_almond-croissant" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="cheese-croissant">
+        Cheese Croissant — ₹160
+      </label>
+      <label>Qty: <input type="number" name="qty_cheese-croissant" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="pistachio-croissant">
+        Pistachio Croissant — ₹180
+      </label>
+      <label>Qty: <input type="number" name="qty_pistachio-croissant" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="strawberry-croissant">
+        Strawberry Croissant — ₹170
+      </label>
+      <label>Qty: <input type="number" name="qty_strawberry-croissant" value="0" min="0"></label>
+    </div>
+  </fieldset>
+
+  <!-- Sizzling Sandwiches -->
+  <fieldset>
+    <legend>Sizzling Sandwiches</legend>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="veg-cheese-sandwich">
+        Vegetable Cheese Sandwich — ₹220
+      </label>
+      <label>Qty: <input type="number" name="qty_veg-cheese-sandwich" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="paneer-tikka-sandwich">
+        Paneer Tikka Sandwich — ₹240
+      </label>
+      <label>Qty: <input type="number" name="qty_paneer-tikka-sandwich" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="mumbai-masala-sandwich">
+        Mumbai Masala Sandwich — ₹230
+      </label>
+      <label>Qty: <input type="number" name="qty_mumbai-masala-sandwich" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="corn-spinach-sandwich">
+        Corn & Spinach Sandwich — ₹230
+      </label>
+      <label>Qty: <input type="number" name="qty_corn-spinach-sandwich" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="aloo-masala-sandwich">
+        Aloo Masala Sandwich — ₹220
+      </label>
+      <label>Qty: <input type="number" name="qty_aloo-masala-sandwich" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="grilled-veg-sandwich">
+        Grilled Vegetable Sandwich — ₹220
+      </label>
+      <label>Qty: <input type="number" name="qty_grilled-veg-sandwich" value="0" min="0"></label>
+    </div>
+  </fieldset>
+
+  <!-- Cakes -->
+  <fieldset>
+    <legend>Cakes</legend>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="chocolate-ganache-cake">
+        Chocolate Cake — Ganache — ₹190
+      </label>
+      <label>Qty: <input type="number" name="qty_chocolate-ganache-cake" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="red-velvet-cake">
+        Red Velvet — Cream Cheese — ₹210
+      </label>
+      <label>Qty: <input type="number" name="qty_red-velvet-cake" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="coffee-mocha-cake">
+        Coffee Cake — Mocha Cream — ₹200
+      </label>
+      <label>Qty: <input type="number" name="qty_coffee-mocha-cake" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="lemon-curd-cake">
+        Lemon Cake — Lemon Curd — ₹200
+      </label>
+      <label>Qty: <input type="number" name="qty_lemon-curd-cake" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="paan-cake">
+        Paan Cake — Paan Mawa — ₹220
+      </label>
+      <label>Qty: <input type="number" name="qty_paan-cake" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="lemon-malai-cake">
+        Lemon Cake — Malai Filling — ₹210
+      </label>
+      <label>Qty: <input type="number" name="qty_lemon-malai-cake" value="0" min="0"></label>
+    </div>
+  </fieldset>
+
+  <!-- Donut Specials -->
+  <fieldset>
+    <legend>Donut Specials</legend>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="classic-glazed">
+        Classic Glazed — ₹110
+      </label>
+      <label>Qty: <input type="number" name="qty_classic-glazed" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="chocolate-ganache-donut">
+        Chocolate Ganache — ₹130
+      </label>
+      <label>Qty: <input type="number" name="qty_chocolate-ganache-donut" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="strawberry-sprinkle">
+        Strawberry Sprinkle — ₹130
+      </label>
+      <label>Qty: <input type="number" name="qty_strawberry-sprinkle" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="cookies-cream">
+        Cookies & Cream — ₹140
+      </label>
+      <label>Qty: <input type="number" name="qty_cookies-cream" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="caramel-biscoff">
+        Caramel Biscoff — ₹140
+      </label>
+      <label>Qty: <input type="number" name="qty_caramel-biscoff" value="0" min="0"></label>
+    </div>
+
+    <div class="menu-item">
+      <label>
+        <input type="checkbox" name="item[]" value="chocolate-nut">
+        Chocolate Nut — ₹140
+      </label>
+      <label>Qty: <input type="number" name="qty_chocolate-nut" value="0" min="0"></label>
+    </div>
+  </fieldset>
+
+  <br>
+
+
+
+           
+
+
+            <label>
+              Order Type
+            </label>
+
+            <div class="radio-group">
+
+              <label>
+                <input
+                  type="radio"
+                  name="order-type"
+                  value="pickup"
+                  checked
+                >
+                Pickup
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="order-type"
+                  value="delivery"
+                >
+                Delivery
+              </label>
+
+            </div>
+
+
+            <label for="instructions">
+              Special Instructions
+            </label>
+
+            <textarea
+              id="instructions"
+              name="instructions"
+              rows="4"
+              placeholder="Any special requests..."
+            ></textarea>
+
+
+            <button
+              type="submit"
+              class="btn full-button"
+            >
+              Place Order →
+            </button>
+
+            <p class="form-note">
+              Thank you for choosing Céleste Amour Café.
+            </p>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         FINAL CTA
+    ================================= -->
+
+    <section class="final-cta">
+
+      <p class="eyebrow">
+        CÉLESTE AMOUR CAFÉ
+      </p>
+
+      <h2>
+        Beautiful Coffee.<br>
+        Meaningful Moments.<br>
+        Everyday Romance.
+      </h2>
+
+      <a href="#order" class="btn">
+        Order Your Coffee →
+      </a>
+
+    </section>
+
+
+    <!-- =================================
+         FOOTER
+    ================================= -->
+
+    <footer>
+
+      <div class="footer-content">
+
+        <div>
+
+          <a href="#home" class="footer-logo">
+            Céleste Amour Café
+          </a>
+
+          <p>
+            Beautiful coffee. Meaningful moments.
+          </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+          <a href="#home">
+            Home
+          </a>
+
+          <a href="#menu">
+            Menu
+          </a>
+
+          <a href="#gallery">
+            Gallery
+          </a>
+
+          <a href="#about">
+            About
+          </a>
+
+          <a href="#contact">
+            Contact
+          </a>
+
+          <a href="#order">
+            Order
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div class="copyright">
+
+        ©️ 2026 Céleste Amour Café.
+        All rights reserved.
+
+      </div>
+
+    </footer>
+
+  </div>
+  <!-- END #siteContent -->
+
+
+  <!-- =================================
+       BACKGROUND AUDIO
+       (playback triggered by the music gate, not autoplay)
+  ================================= -->
+
+  <audio id="bgAudio" loop>
+    <source src="Petals_on_the_Sill.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+
+
+  <!-- =================================
+       GALLERY FILTER
+  ================================= -->
+
+  <script>
+    const galleryFilters = document.querySelectorAll(".gallery-filter");
+    const galleryCards = document.querySelectorAll(".gallery-card");
+
+    galleryFilters.forEach((button) => {
+      button.addEventListener("click", () => {
+
+        galleryFilters.forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        galleryCards.forEach((card) => {
+          if (filter === "all" || card.dataset.category === filter) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+
+      });
+    });
+  </script>
+
+
+  <!-- =================================
+       BACKGROUND AUDIO
+       (playback triggered by the music gate, not autoplay)
+  ================================= -->
+
+  <audio id="bgAudio" loop>
+    <source src="Petals_on_the_Sill.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+
+  <!-- =================================
+       MUSIC GATE LOGIC
+  ================================= -->
+
+  <script>
+    document.body.classList.add('gate-active');
+
+    function enterSite(playMusic) {
+      document.getElementById('musicGate').style.display = 'none';
+      document.getElementById('siteContent').style.display = 'block';
+      document.body.classList.remove('gate-active');
+
+      if (playMusic) {
+        const audio = document.getElementById('bgAudio');
+        audio.play().catch(err => console.log('Playback blocked:', err));
+      }
+    }
+  </script>
+
+
+  <!-- =================================
+       CHERRY BLOSSOM JAVASCRIPT
+       Runs for 40 seconds
+  ================================= -->
+
+  <script>
+
+    const blossomContainer = document.body;
+
+    const blossomSymbols = ["🌸", "🌸", "✿"];
+
+    function createBlossom() {
+
+      const blossom = document.createElement("div");
+
+      blossom.classList.add("cherry-blossom");
+
+      blossom.textContent =
+        blossomSymbols[
+          Math.floor(Math.random() * blossomSymbols.length)
+        ];
+
+      blossom.style.left =
+        Math.random() * 100 + "vw";
+
+      const size =
+        Math.random() * 12 + 14;
+
+      blossom.style.fontSize =
+        size + "px";
+
+      const duration =
+        Math.random() * 4 + 5;
+
+      blossom.style.animationDuration =
+        duration + "s";
+
+      blossomContainer.appendChild(blossom);
+
+      setTimeout(() => {
+        blossom.remove();
+      }, (duration + 1) * 1000);
+    }
+
+    const blossomInterval =
+      setInterval(createBlossom, 220);
+
+    setTimeout(() => {
+      clearInterval(blossomInterval);
+    }, 40000);
+
+  </script>
+
+</body>
+</html>
