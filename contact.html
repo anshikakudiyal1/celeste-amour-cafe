@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Céleste Amour Café — thoughtfully crafted coffee, delicate pastries and meaningful moments.">
+  <title>Contact | Céleste Amour Café</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="musicGate">
+  <h2>Céleste Amour Café</h2>
+  <p>Would you like to enjoy this experience with background music?</p>
+  <div class="gate-buttons">
+    <button class="gate-btn yes" type="button" onclick="enterSite(true)">Yes, Play Music</button>
+    <button class="gate-btn no" type="button" onclick="enterSite(false)">No Thanks</button>
+  </div>
+</div>
+<div id="siteContent">
+<header>
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html#home" class="logo">Céleste <span>Amour</span> Café</a>
+    <ul class="nav-links">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="menu.html#menu">Menu</a></li>
+      <li><a href="gallery.html#gallery">Gallery</a></li>
+      <li><a href="about.html#about">About</a></li>
+      <li><a href="contact.html#contact">Contact</a></li>
+      <li><a href="order.html#order" class="order-button">Order Now</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+<section id="contact">
+<div class="contact-container">
+<div class="contact-info">
+<p class="eyebrow">
+            COME SAY HELLO
+          </p>
+<h2>
+            Let's meet over coffee.
+          </h2>
+<div class="contact-detail">
+<span>📍</span>
+<div>
+<strong>
+                Céleste Amour Café
+              </strong>
+<p>
+                34/7 Bloom Street,<br/>
+                 Bidholi,Dehradun,
+                 Uttarakand, India
+              </p>
+</div>
+</div>
+<div class="contact-detail">
+<span>📞</span>
+<div>
+<strong>
+                Phone
+              </strong>
+<p>
+                +91 98765 43210
+              </p>
+</div>
+</div>
+<div class="contact-detail">
+<span>✉</span>
+<div>
+<strong>
+                Email
+              </strong>
+<p>
+                Welcometo@celesteamour.com
+              </p>
+</div>
+</div>
+<div class="hours">
+<h3>
+              Opening Hours
+            </h3>
+<p>
+              Monday – Friday
+              <span>7 AM – 12 PM</span>
+</p>
+<p>
+              Saturday – Sunday
+              <span>7 AM – 12 PM</span>
+</p>
+</div>
+</div>
+<!-- CONTACT FORM -->
+<div class="form-box">
+<p class="eyebrow">
+            GET IN TOUCH
+          </p>
+<h2>
+            Send us a message.
+          </h2>
+<form action="#" method="post">
+<label for="contact-name">
+              Your Name
+            </label>
+<input id="contact-name" name="contact-name" placeholder="Enter your name" required="" type="text"/>
+<label for="contact-email">
+              Email Address
+            </label>
+<input id="contact-email" name="contact-email" placeholder="you@example.com" required="" type="email"/>
+<label for="message">
+              Your Message
+            </label>
+<textarea id="message" name="message" placeholder="Write your message..." required="" rows="6"></textarea>
+<button class="btn" type="submit">
+              Send Message →
+            </button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<footer>
+  <div class="footer-content">
+    <div>
+      <a href="index.html#home" class="footer-logo">Céleste Amour Café</a>
+      <p>Beautiful coffee. Meaningful moments.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html#home">Home</a>
+      <a href="menu.html#menu">Menu</a>
+      <a href="gallery.html#gallery">Gallery</a>
+      <a href="about.html#about">About</a>
+      <a href="contact.html#contact">Contact</a>
+      <a href="order.html#order">Order</a>
+    </nav>
+  </div>
+  <div class="copyright">© 2026 Céleste Amour Café. All rights reserved.</div>
+</footer>
+</div>
+<audio id="bgAudio" loop preload="none">
+  <source src="assets/Petals_on_the_Sill.mp3" type="audio/mpeg">
+  Your browser does not support audio.
+</audio>
+<script src="js/script.js" defer></script>
+</body>
+</html>
