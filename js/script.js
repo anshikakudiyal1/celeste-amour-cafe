@@ -1,115 +1,114 @@
+// Shared JavaScript for all CÃ©leste Amour CafÃ© pages.
+// Remembers the visitor's music choice for the current browser tab.
 
-// Shared JavaScript for all Céleste Amour Café pages.
+(() => {
+  'use strict';
 
-// Remember the visitor's music choice during this browsing session.
-const MUSIC_CHOICE_KEY = 'celesteAmourMusicChoice';
-
-let savedMusicChoice = null;
-
-try {
-  savedMusicChoice = sessionStorage.getItem(MUSIC_CHOICE_KEY);
-} catch (error) {
-  // Continue normally if session storage is unavailable.
-}
-
-// Show the welcome screen only if the visitor has not chosen yet.
-if (savedMusicChoice === 'yes' || savedMusicChoice === 'no') {
+  const MUSIC_CHOICE_KEY = 'celesteAmourMusicChoice';
   const gate = document.getElementById('musicGate');
   const site = document.getElementById('siteContent');
 
-  if (gate) gate.style.display = 'none';
-  if (site) site.style.display = 'block';
+  function readMusicChoice() {
+    try {
+      return sessionStorage.getItem(MUSIC_CHOICE_KEY);
+    } catch (error) {
+      // The site remains usable if browser storage is unavailable.
+      return null;
+    }
+  }
 
-  document.body.classList.remove('gate-active');
+  function saveMusicChoice(choice) {
+    try {
+      sessionStorage.setItem(MUSIC_CHOICE_KEY, choice);
+    } catch (error) {
+      // The choice cannot persist in browsers that block session storage.
+    }
+  }
 
-  // Try to resume music if the visitor previously chose Yes.
-  if (savedMusicChoice === 'yes') {
+  function showSite() {
+    if (gate) gate.style.display = 'none';
+    if (site) site.style.display = 'block';
+    document.body.classList.remove('gate-active');
+  }
+
+  function showGate() {
+    if (gate) gate.style.display = 'flex';
+    if (site) site.style.display = 'none';
+    document.body.classList.add('gate-active');
+  }
+
+  function tryPlayMusic() {
     const audio = document.getElementById('bgAudio');
+    if (!audio) return;
 
-    if (audio) {
-      audio.play().catch(() => {
-        // Browser autoplay restrictions may prevent playback.
+    // Browsers may block playback after a page navigation. The site still works.
+    const playback = audio.play();
+    if (playback && typeof playback.catch === 'function') {
+      playback.catch(() => {
+        // Autoplay restrictions are controlled by the browser.
       });
     }
   }
-} else {
-  document.body.classList.add('gate-active');
-}
 
-// Handle the visitor's first music choice.
-function enterSite(playMusic) {
-  const gate = document.getElementById('musicGate');
-  const site = document.getElementById('siteContent');
+  // Called by the Yes / No buttons in the music welcome screen.
+  function enterSite(playMusic) {
+    const choice = playMusic ? 'yes' : 'no';
+    saveMusicChoice(choice);
+    showSite();
 
-  try {
-    sessionStorage.setItem(
-      MUSIC_CHOICE_KEY,
-      playMusic ? 'yes' : 'no'
-    );
-  } catch (error) {
-    // The website can still work if storage is unavailable.
+    if (playMusic) tryPlayMusic();
   }
 
-  if (gate) gate.style.display = 'none';
-  if (site) site.style.display = 'block';
+  // Keep inline onclick="enterSite(true/false)" buttons working.
+  window.enterSite = enterSite;
 
-  document.body.classList.remove('gate-active');
+  // Do not reopen the welcome screen after the visitor has chosen.
+  // This check runs on every page because the shared script is used site-wide.
+  const savedMusicChoice = readMusicChoice();
+  if (savedMusicChoice === 'yes' || savedMusicChoice === 'no') {
+    showSite();
+    if (savedMusicChoice === 'yes') tryPlayMusic();
+  } else if (gate && site) {
+    showGate();
+  } else {
+    // Pages without a music gate should display normally.
+    document.body.classList.remove('gate-active');
+  }
 
-  if (playMusic) {
-    const audio = document.getElementById('bgAudio');
+  // Gallery filters (only have an effect on gallery.html).
+  const galleryFilters = document.querySelectorAll('.gallery-filter');
+  const galleryCards = document.querySelectorAll('.gallery-card');
 
-    if (audio) {
-      audio.play().catch(() => {
-        // Some browsers may block playback.
+  galleryFilters.forEach((button) => {
+    button.addEventListener('click', () => {
+      galleryFilters.forEach((item) => item.classList.remove('active'));
+      button.classList.add('active');
+
+      const filter = button.dataset.filter;
+      galleryCards.forEach((card) => {
+        const visible = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('hidden', !visible);
       });
-    }
-  }
-}
-
-// Gallery filters.
-const galleryFilters = document.querySelectorAll('.gallery-filter');
-const galleryCards = document.querySelectorAll('.gallery-card');
-
-galleryFilters.forEach((button) => {
-  button.addEventListener('click', () => {
-    galleryFilters.forEach((item) => item.classList.remove('active'));
-    button.classList.add('active');
-
-    const filter = button.dataset.filter;
-
-    galleryCards.forEach((card) => {
-      const visible =
-        filter === 'all' || card.dataset.category === filter;
-
-      card.classList.toggle('hidden', !visible);
     });
   });
-});
 
-// Decorative cherry-blossom animation.
-const blossomSymbols = ['🌸', '🌸', '✿'];
+  // Decorative cherry-blossom animation. Stops after 40 seconds per page.
+  const blossomSymbols = ['ðŸŒ¸', 'ðŸŒ¸', 'âœ¿'];
 
-function createBlossom() {
-  const blossom = document.createElement('div');
+  function createBlossom() {
+    const blossom = document.createElement('div');
+    blossom.classList.add('cherry-blossom');
+    blossom.textContent = blossomSymbols[Math.floor(Math.random() * blossomSymbols.length)];
+    blossom.style.left = Math.random() * 100 + 'vw';
 
-  blossom.classList.add('cherry-blossom');
-  blossom.textContent =
-    blossomSymbols[Math.floor(Math.random() * blossomSymbols.length)];
+    const duration = Math.random() * 4 + 5;
+    blossom.style.fontSize = (Math.random() * 12 + 14) + 'px';
+    blossom.style.animationDuration = duration + 's';
+    document.body.appendChild(blossom);
 
-  blossom.style.left = Math.random() * 100 + 'vw';
+    window.setTimeout(() => blossom.remove(), (duration + 1) * 1000);
+  }
 
-  const duration = Math.random() * 4 + 5;
-
-  blossom.style.fontSize = (Math.random() * 12 + 14) + 'px';
-  blossom.style.animationDuration = duration + 's';
-
-  document.body.appendChild(blossom);
-
-  window.setTimeout(() => blossom.remove(), (duration + 1) * 1000);
-}
-
-const blossomInterval = window.setInterval(createBlossom, 220);
-
-window.setTimeout(() => {
-  window.clearInterval(blossomInterval);
-}, 40000);
+  const blossomInterval = window.setInterval(createBlossom, 220);
+  window.setTimeout(() => window.clearInterval(blossomInterval), 40000);
+})();
